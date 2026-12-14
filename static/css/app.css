@@ -1,0 +1,20 @@
+/* Custom scrollbar and Telegram preview formatting */
+.tg-preview-bubble {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.tg-preview-bubble b,
+.tg-preview-bubble strong {
+    font-weight: 700;
+}
+.tg-preview-bubble i,
+.tg-preview-bubble em {
+    font-style: italic;
+}
+.tg-preview-bubble code {
+    background-color: #e2e8f0;
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.25rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
+}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kirish" %} — {% trans "Vodiy Narxlari" %}{% endblock %}
+
+{% block content %}
+<div class="mx-auto mt-16 max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div class="mb-6 text-center">
+        <div class="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">VN</div>
+        <h1 class="text-2xl font-bold text-slate-900">{% trans "Operator tizimiga kirish" %}</h1>
+        <p class="mt-1 text-sm text-slate-500">{% trans "Faqat vakolatli xodimlar uchun" %}</p>
+    </div>
+
+    {% if form.errors %}
+        <div class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+            {% trans "Login yoki parol noto'g'ri." %}
+        </div>
+    {% endif %}
+
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label for="id_username" class="mb-1 block text-sm font-medium text-slate-700">{% trans "Foydalanuvchi nomi" %}</label>
+            <input type="text" name="username" id="id_username" required autofocus class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+        </div>
+        <div>
+            <label for="id_password" class="mb-1 block text-sm font-medium text-slate-700">{% trans "Parol" %}</label>
+            <input type="password" name="password" id="id_password" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+            {% trans "Kirish" %}
+        </button>
+    </form>
+</div>
+{% endblock %}

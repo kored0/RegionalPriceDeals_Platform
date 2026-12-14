@@ -1,0 +1,78 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "Vodiy Narxlari — Operator Paneli" %}{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+    {% if user.is_authenticated %}
+    <header class="border-b border-slate-200 bg-white sticky top-0 z-30">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <div class="flex items-center gap-6">
+                <a href="{% url 'catalog:dashboard' %}" class="flex items-center gap-2 text-lg font-bold text-slate-900">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">VN</span>
+                    <span>{% trans "Vodiy Narxlari" %}</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+                    <a href="{% url 'catalog:dashboard' %}" class="rounded-lg px-3 py-2 hover:bg-slate-100 {% if request.resolver_match.url_name == 'dashboard' %}bg-blue-50 text-blue-700{% else %}text-slate-600{% endif %}">{% trans "Bosh sahifa" %}</a>
+                    <a href="{% url 'catalog:price_entry' %}" class="rounded-lg px-3 py-2 hover:bg-slate-100 {% if request.resolver_match.url_name == 'price_entry' %}bg-blue-50 text-blue-700{% else %}text-slate-600{% endif %}">{% trans "Tez narx kiritish" %}</a>
+                    <a href="{% url 'catalog:product_list' %}" class="rounded-lg px-3 py-2 hover:bg-slate-100 {% if 'product' in request.resolver_match.url_name %}bg-blue-50 text-blue-700{% else %}text-slate-600{% endif %}">{% trans "Mahsulotlar" %}</a>
+                    <a href="{% url 'catalog:store_list' %}" class="rounded-lg px-3 py-2 hover:bg-slate-100 {% if 'store' in request.resolver_match.url_name %}bg-blue-50 text-blue-700{% else %}text-slate-600{% endif %}">{% trans "Do'konlar" %}</a>
+                    <a href="{% url 'catalog:basket_list' %}" class="rounded-lg px-3 py-2 hover:bg-slate-100 {% if 'basket' in request.resolver_match.url_name %}bg-blue-50 text-blue-700{% else %}text-slate-600{% endif %}">{% trans "Savatlar" %}</a>
+                    <a href="{% url 'publishing:post_list' %}" class="rounded-lg px-3 py-2 hover:bg-slate-100 {% if request.resolver_match.namespace == 'publishing' and 'generat' not in request.resolver_match.url_name %}bg-blue-50 text-blue-700{% else %}text-slate-600{% endif %}">{% trans "Postlar" %}</a>
+                    <a href="{% url 'publishing:post_generators' %}" class="rounded-lg px-3 py-2 hover:bg-slate-100 {% if 'generat' in request.resolver_match.url_name %}bg-blue-50 text-blue-700{% else %}text-slate-600{% endif %}">{% trans "Generatorlar" %}</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-3">
+                <form action="{% url 'set_language' %}" method="post" class="flex items-center">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                    <select name="language" onchange="this.form.submit()" aria-label="{% trans 'Til' %}" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700">
+                        {% get_current_language as CURRENT_LANG %}
+                        {% get_available_languages as AVAILABLE_LANGS %}
+                        {% for lang_code, lang_name in AVAILABLE_LANGS %}
+                            <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANG %}selected{% endif %}>{{ lang_name }}</option>
+                        {% endfor %}
+                    </select>
+                </form>
+                <a href="/admin/" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100">{% trans "Admin" %}</a>
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200">{% trans "Chiqish" %} ({{ user.username }})</button>
+                </form>
+            </div>
+        </div>
+        <div class="flex md:hidden gap-1 overflow-x-auto border-t border-slate-100 px-4 py-2 text-xs font-medium">
+            <a href="{% url 'catalog:dashboard' %}" class="whitespace-nowrap rounded-md px-2.5 py-1.5 bg-slate-100">{% trans "Bosh sahifa" %}</a>
+            <a href="{% url 'catalog:price_entry' %}" class="whitespace-nowrap rounded-md px-2.5 py-1.5 bg-slate-100">{% trans "Tez narx kiritish" %}</a>
+            <a href="{% url 'catalog:product_list' %}" class="whitespace-nowrap rounded-md px-2.5 py-1.5 bg-slate-100">{% trans "Mahsulotlar" %}</a>
+            <a href="{% url 'catalog:store_list' %}" class="whitespace-nowrap rounded-md px-2.5 py-1.5 bg-slate-100">{% trans "Do'konlar" %}</a>
+            <a href="{% url 'catalog:basket_list' %}" class="whitespace-nowrap rounded-md px-2.5 py-1.5 bg-slate-100">{% trans "Savatlar" %}</a>
+            <a href="{% url 'publishing:post_list' %}" class="whitespace-nowrap rounded-md px-2.5 py-1.5 bg-slate-100">{% trans "Postlar" %}</a>
+            <a href="{% url 'publishing:post_generators' %}" class="whitespace-nowrap rounded-md px-2.5 py-1.5 bg-slate-100">{% trans "Generatorlar" %}</a>
+        </div>
+    </header>
+    {% endif %}
+
+    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        {% if messages %}
+            <div class="mb-6 space-y-2">
+                {% for message in messages %}
+                    <div class="rounded-xl border px-4 py-3 text-sm font-medium {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800{% elif message.tags == 'warning' %}border-amber-200 bg-amber-50 text-amber-800{% else %}border-emerald-200 bg-emerald-50 text-emerald-800{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
