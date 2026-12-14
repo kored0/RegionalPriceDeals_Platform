@@ -1,0 +1,4 @@
+{% load i18n %}<b>📊 {{ product_name }}{% if brand %} ({{ brand }}){% endif %} — {% trans "do'konlardagi narxlar" %} ({{ unit }})</b>
+
+{% if rows %}{% for row in rows %}{{ forloop.counter }}. {% if row.is_cheapest %}🏆 {% endif %}<b>{{ row.store_name }}</b> ({{ row.city_name }}): <b>{{ row.price }} {% trans "so'm" %}</b>{% if row.is_promo %} 🔥{% endif %}
+{% endfor %}{% else %}{% trans "Ushbu mahsulot bo'yicha hali narxlar kiritilmagan." %}{% endif %}

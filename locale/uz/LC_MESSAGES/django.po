@@ -1,0 +1,743 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Vodiy Narxlari 1.0\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%(city)sda yangi do'kon ochildi!"
+msgstr "%(city)sda yangi do'kon ochildi!"
+
+msgid "%(city)sda «%(basket)s» qayerda eng arzon?"
+msgstr "%(city)sda «%(basket)s» qayerda eng arzon?"
+
+msgid "%(product)s — %(store)s: %(price)s so'm saqlandi."
+msgstr "%(product)s — %(store)s: %(price)s so'm saqlandi."
+
+msgid "%(scope)s — Chegirmalar va aksiyalar!"
+msgstr "%(scope)s — Chegirmalar va aksiyalar!"
+
+msgid "%(until)s gacha"
+msgstr "%(until)s gacha"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Aksiya"
+msgstr "Aksiya"
+
+msgid "Aksiya / Chegirma"
+msgstr "Aksiya / Chegirma"
+
+msgid "Aksiya boshlanish sanasi"
+msgstr "Aksiya boshlanish sanasi"
+
+msgid "Aksiya tugash sanasi"
+msgstr "Aksiya tugash sanasi"
+
+msgid "Aksiya tugash sanasi boshlanish sanasidan oldin bo'lishi mumkin emas."
+msgstr "Aksiya tugash sanasi boshlanish sanasidan oldin bo'lishi mumkin emas."
+
+msgid "Aksiyalar va chegirmalar posti"
+msgstr "Aksiyalar va chegirmalar posti"
+
+msgid "Amal"
+msgstr "Amal"
+
+msgid "Amallar"
+msgstr "Amallar"
+
+msgid "Avtomatik post generatorlari"
+msgstr "Avtomatik post generatorlari"
+
+msgid "Barcha mahsulotlar bor"
+msgstr "Barcha mahsulotlar bor"
+
+msgid "Barcha mahsulotlar mavjud do'konlar:"
+msgstr "Barcha mahsulotlar mavjud do'konlar:"
+
+msgid "Barcha shaharlar"
+msgstr "Barcha shaharlar"
+
+msgid "Barchasi"
+msgstr "Barchasi"
+
+msgid "Bekor qilish"
+msgstr "Bekor qilish"
+
+msgid "Birlik"
+msgstr "Birlik"
+
+msgid "Bo'sh joy bilan ajrating, masalan: #sut #foydali"
+msgstr "Bo'sh joy bilan ajrating, masalan: #sut #foydali"
+
+msgid "Bog'langan do'konlar"
+msgstr "Bog'langan do'konlar"
+
+msgid "Bog'langan mahsulotlar"
+msgstr "Bog'langan mahsulotlar"
+
+msgid "Bosh sahifa"
+msgstr "Bosh sahifa"
+
+msgid "Boshqaruv paneli"
+msgstr "Boshqaruv paneli"
+
+msgid "Brend"
+msgstr "Brend"
+
+msgid "Chegirmalar bo'yicha qoralama post yaratildi."
+msgstr "Chegirmalar bo'yicha qoralama post yaratildi."
+
+msgid "Chiqish"
+msgstr "Chiqish"
+
+msgid "Chop etilgan"
+msgstr "Chop etilgan"
+
+msgid "Chop etilgan vaqt"
+msgstr "Chop etilgan vaqt"
+
+msgid "Do'kon"
+msgstr "Do'kon"
+
+msgid "Do'kon (ixtiyoriy)"
+msgstr "Do'kon (ixtiyoriy)"
+
+msgid "Do'kon ma'lumotlari yangilandi."
+msgstr "Do'kon ma'lumotlari yangilandi."
+
+msgid "Do'kon muvaffaqiyatli qo'shildi."
+msgstr "Do'kon muvaffaqiyatli qo'shildi."
+
+msgid "Do'kon nomi"
+msgstr "Do'kon nomi"
+
+msgid "Do'konlar"
+msgstr "Do'konlar"
+
+msgid "Do'konlar topilmadi."
+msgstr "Do'konlar topilmadi."
+
+msgid "Do'konlardagi joriy narxlar"
+msgstr "Do'konlardagi joriy narxlar"
+
+msgid "Do'konlarni taqqoslash"
+msgstr "Do'konlarni taqqoslash"
+
+msgid "Do'konni tahrirlash"
+msgstr "Do'konni tahrirlash"
+
+msgid "Do'konni tanlashda xatolik yuz berdi."
+msgstr "Do'konni tanlashda xatolik yuz berdi."
+
+msgid "Eng arzon"
+msgstr "Eng arzon"
+
+msgid "Eski narx (so'm)"
+msgstr "Eski narx (so'm)"
+
+msgid "Eski narx joriy aksiya narxidan katta bo'lishi kerak."
+msgstr "Eski narx joriy aksiya narxidan katta bo'lishi kerak."
+
+msgid "Faol"
+msgstr "Faol"
+
+msgid "Faol chegirmalardan shahar yoki do'kon bo'yicha post tuzish."
+msgstr "Faol chegirmalardan shahar yoki do'kon bo'yicha post tuzish."
+
+msgid "Faol do'konlar"
+msgstr "Faol do'konlar"
+
+msgid "Faol do'konlar topilmadi."
+msgstr "Faol do'konlar topilmadi."
+
+msgid "Faqat vakolatli xodimlar uchun"
+msgstr "Faqat vakolatli xodimlar uchun"
+
+msgid "Farg'ona vodiysi narxlar va Telegram kanal boshqaruvi"
+msgstr "Farg'ona vodiysi narxlar va Telegram kanal boshqaruvi"
+
+msgid "Farg'ona vodiysidagi faol chegirmalar!"
+msgstr "Farg'ona vodiysidagi faol chegirmalar!"
+
+msgid "Filtrlash"
+msgstr "Filtrlash"
+
+msgid "Foydalanuvchi nomi"
+msgstr "Foydalanuvchi nomi"
+
+msgid "Generatorlar"
+msgstr "Generatorlar"
+
+msgid "Grafik rasm"
+msgstr "Grafik rasm"
+
+msgid "Grafik uchun narxlar tarixi yetarli emas."
+msgstr "Grafik uchun narxlar tarixi yetarli emas."
+
+msgid ""
+"Haftalik savat qaysi do'konda eng arzon ekanligini hisoblab post tuzadi."
+msgstr ""
+"Haftalik savat qaysi do'konda eng arzon ekanligini hisoblab post tuzadi."
+
+msgid "Har bir saqlash yangi narx yozuvi qo'shadi (tarix o'chirilmaydi)."
+msgstr "Har bir saqlash yangi narx yozuvi qo'shadi (tarix o'chirilmaydi)."
+
+msgid "Holat"
+msgstr "Holat"
+
+msgid "Hozircha faol aksiyalar topilmadi."
+msgstr "Hozircha faol aksiyalar topilmadi."
+
+msgid "Hozircha rejalashtirilgan postlar yo'q."
+msgstr "Hozircha rejalashtirilgan postlar yo'q."
+
+msgid "Hozircha savatlar mavjud emas."
+msgstr "Hozircha savatlar mavjud emas."
+
+msgid "Hozirgi vaqt"
+msgstr "Hozirgi vaqt"
+
+msgid "Izoh qoldirish"
+msgstr "Izoh qoldirish"
+
+msgid "Izohlar"
+msgstr "Izohlar"
+
+msgid "Izohlar: OCHIRILGAN"
+msgstr "Izohlar: OCHIRILGAN"
+
+msgid "Izohlar: YOQILGAN"
+msgstr "Izohlar: YOQILGAN"
+
+msgid "Izohlarni yoqish"
+msgstr "Izohlarni yoqish"
+
+msgid "Jami summa"
+msgstr "Jami summa"
+
+msgid "Kategoriya"
+msgstr "Kategoriya"
+
+msgid "Kategoriyalar"
+msgstr "Kategoriyalar"
+
+msgid "Kenglik (latitude)"
+msgstr "Kenglik (latitude)"
+
+msgid "Kirish"
+msgstr "Kirish"
+
+msgid "Kiritilgan sana"
+msgstr "Kiritilgan sana"
+
+msgid "Kod"
+msgstr "Kod"
+
+msgid "Login yoki parol noto'g'ri."
+msgstr "Login yoki parol noto'g'ri."
+
+msgid ""
+"Ma'lumotlar bazasidan tayyor qoralama post yaratib, keyin tahrirlang va "
+"rejalashtiring."
+msgstr ""
+"Ma'lumotlar bazasidan tayyor qoralama post yaratib, keyin tahrirlang va "
+"rejalashtiring."
+
+msgid "Mahsulot"
+msgstr "Mahsulot"
+
+msgid "Mahsulot ma'lumotlari yangilandi."
+msgstr "Mahsulot ma'lumotlari yangilandi."
+
+msgid "Mahsulot muvaffaqiyatli qo'shildi."
+msgstr "Mahsulot muvaffaqiyatli qo'shildi."
+
+msgid "Mahsulot narxlari posti (+ Grafik)"
+msgstr "Mahsulot narxlari posti (+ Grafik)"
+
+msgid "Mahsulotlar"
+msgstr "Mahsulotlar"
+
+msgid "Mahsulotlar bo'yicha tafsilotlar"
+msgstr "Mahsulotlar bo'yicha tafsilotlar"
+
+msgid "Mahsulotlar qo'shilmagan"
+msgstr "Mahsulotlar qo'shilmagan"
+
+msgid "Mahsulotlar topilmadi."
+msgstr "Mahsulotlar topilmadi."
+
+msgid "Mahsulotni tahrirlash"
+msgstr "Mahsulotni tahrirlash"
+
+msgid "Mahsulotni tanlashda xatolik yuz berdi."
+msgstr "Mahsulotni tanlashda xatolik yuz berdi."
+
+msgid "Manzil"
+msgstr "Manzil"
+
+msgid "Matn"
+msgstr "Matn"
+
+msgid "Mavjud emas"
+msgstr "Mavjud emas"
+
+msgid "Mavjudlik"
+msgstr "Mavjudlik"
+
+msgid "Miqdor"
+msgstr "Miqdor"
+
+msgid "Muhokama guruhi xabar ID"
+msgstr "Muhokama guruhi xabar ID"
+
+msgid "Narx"
+msgstr "Narx"
+
+msgid "Narx (so'm)"
+msgstr "Narx (so'm)"
+
+msgid "Narx 0 dan katta bo'lishi kerak."
+msgstr "Narx 0 dan katta bo'lishi kerak."
+
+msgid "Narx dinamikasi grafigini (PNG rasm) biriktirish"
+msgstr "Narx dinamikasi grafigini (PNG rasm) biriktirish"
+
+msgid "Narx kiritish"
+msgstr "Narx kiritish"
+
+msgid "Narx posti yaratish"
+msgstr "Narx posti yaratish"
+
+msgid "Narxlar bo'yicha qoralama post yaratildi."
+msgstr "Narxlar bo'yicha qoralama post yaratildi."
+
+msgid "Narxlar hali kiritilmagan."
+msgstr "Narxlar hali kiritilmagan."
+
+msgid "Narxlar hali yo'q."
+msgstr "Narxlar hali yo'q."
+
+msgid "Narxlar tarixi"
+msgstr "Narxlar tarixi"
+
+msgid "Narxlar tarixi grafigi"
+msgstr "Narxlar tarixi grafigi"
+
+msgid "Nomi"
+msgstr "Nomi"
+
+msgid "Nomi (O'zbekcha)"
+msgstr "Nomi (O'zbekcha)"
+
+msgid "Nomi (Ruscha)"
+msgstr "Nomi (Ruscha)"
+
+msgid "Nomi yoki brend..."
+msgstr "Nomi yoki brend..."
+
+msgid "Noto'g'ri yopilgan HTML teg: <%(open)s> va </%(close)s>."
+msgstr "Noto'g'ri yopilgan HTML teg: <%(open)s> va </%(close)s>."
+
+msgid "O'chirilgan"
+msgstr "O'chirilgan"
+
+msgid "O'chirish"
+msgstr "O'chirish"
+
+msgid "O'lchov birligi"
+msgstr "O'lchov birligi"
+
+msgid "O'rin"
+msgstr "O'rin"
+
+msgid "Ochilish sanasi"
+msgstr "Ochilish sanasi"
+
+msgid "Ochilmagan yopuvchi teg: </%(tag)s>."
+msgstr "Ochilmagan yopuvchi teg: </%(tag)s>."
+
+msgid "Operator boshqaruv paneli"
+msgstr "Operator boshqaruv paneli"
+
+msgid "Operator tizimiga kirish"
+msgstr "Operator tizimiga kirish"
+
+msgid "Parol"
+msgstr "Parol"
+
+msgid "Post"
+msgstr "Post"
+
+msgid "Post generatorlari"
+msgstr "Post generatorlari"
+
+msgid "Post matni (Telegram HTML)"
+msgstr "Post matni (Telegram HTML)"
+
+msgid "Post matni bo'sh bo'lishi mumkin emas."
+msgstr "Post matni bo'sh bo'lishi mumkin emas."
+
+msgid "Post saqlandi."
+msgstr "Post saqlandi."
+
+msgid "Post yangilandi."
+msgstr "Post yangilandi."
+
+msgid "Post yaratish"
+msgstr "Post yaratish"
+
+msgid "Post yaratish (Generator)"
+msgstr "Post yaratish (Generator)"
+
+msgid "Post yaratishda xatolik yuz berdi."
+msgstr "Post yaratishda xatolik yuz berdi."
+
+msgid "Postlar"
+msgstr "Postlar"
+
+msgid "Postlar topilmadi."
+msgstr "Postlar topilmadi."
+
+msgid "Postni tahrirlash"
+msgstr "Postni tahrirlash"
+
+msgid "Qayta rejalashtirish"
+msgstr "Qayta rejalashtirish"
+
+msgid "Qidirish"
+msgstr "Qidirish"
+
+msgid "Qo'shimcha xeshteglar"
+msgstr "Qo'shimcha xeshteglar"
+
+msgid "Qoralama"
+msgstr "Qoralama"
+
+msgid "Qoralama yaratish"
+msgstr "Qoralama yaratish"
+
+msgid "Qulflangan vaqt"
+msgstr "Qulflangan vaqt"
+
+msgid "Rasm"
+msgstr "Rasm"
+
+msgid "Rasm bor"
+msgstr "Rasm bor"
+
+msgid "Reja (Toshkent)"
+msgstr "Reja (Toshkent)"
+
+msgid "Rejalashtirilgan"
+msgstr "Rejalashtirilgan"
+
+msgid "Rejalashtirilgan post uchun sana va vaqtni (Asia/Tashkent) kiriting."
+msgstr "Rejalashtirilgan post uchun sana va vaqtni (Asia/Tashkent) kiriting."
+
+msgid "Rejalashtirilgan post uchun sana va vaqtni kiriting."
+msgstr "Rejalashtirilgan post uchun sana va vaqtni kiriting."
+
+msgid "Rejalashtirilgan postlar"
+msgstr "Rejalashtirilgan postlar"
+
+msgid "Rejalashtirilgan vaqt (Toshkent)"
+msgstr "Rejalashtirilgan vaqt (Toshkent)"
+
+msgid "Ro'yxatga qaytish"
+msgstr "Ro'yxatga qaytish"
+
+msgid "Rubrika"
+msgstr "Rubrika"
+
+msgid "Rubrika / Til"
+msgstr "Rubrika / Til"
+
+msgid "Rubrikalar"
+msgstr "Rubrikalar"
+
+msgid ""
+"Ruxsat etilgan teglar: &lt;b&gt;, &lt;i&gt;, &lt;u&gt;, &lt;s&gt;, "
+"&lt;code&gt;, &lt;a href='...'&gt;"
+msgstr ""
+"Ruxsat etilgan teglar: &lt;b&gt;, &lt;i&gt;, &lt;u&gt;, &lt;s&gt;, "
+"&lt;code&gt;, &lt;a href='...'&gt;"
+
+msgid "Sana"
+msgstr "Sana"
+
+msgid "Sana va vaqt"
+msgstr "Sana va vaqt"
+
+msgid "Saqlash"
+msgstr "Saqlash"
+
+msgid "Saqlash va shu do'konga yana qo'shish"
+msgstr "Saqlash va shu do'konga yana qo'shish"
+
+msgid "Savat"
+msgstr "Savat"
+
+msgid "Savat mahsuloti"
+msgstr "Savat mahsuloti"
+
+msgid "Savat mahsulotlari"
+msgstr "Savat mahsulotlari"
+
+msgid "Savat muvaffaqiyatli yaratildi."
+msgstr "Savat muvaffaqiyatli yaratildi."
+
+msgid "Savat nomi (O'zbekcha)"
+msgstr "Savat nomi (O'zbekcha)"
+
+msgid "Savat nomi (Ruscha)"
+msgstr "Savat nomi (Ruscha)"
+
+msgid "Savat taqqoslash posti"
+msgstr "Savat taqqoslash posti"
+
+msgid "Savat taqqoslash posti yaratildi."
+msgstr "Savat taqqoslash posti yaratildi."
+
+msgid "Savat yangilandi."
+msgstr "Savat yangilandi."
+
+msgid "Savatdagi mahsulotlar"
+msgstr "Savatdagi mahsulotlar"
+
+msgid "Savatlar"
+msgstr "Savatlar"
+
+msgid "Savatni tahrirlash"
+msgstr "Savatni tahrirlash"
+
+msgid "Savatni tanlashda xatolik yuz berdi."
+msgstr "Savatni tanlashda xatolik yuz berdi."
+
+msgid "Shahar"
+msgstr "Shahar"
+
+msgid "Shahar (ixtiyoriy)"
+msgstr "Shahar (ixtiyoriy)"
+
+msgid "Shahar / Tuman"
+msgstr "Shahar / Tuman"
+
+msgid "Shahar bo'yicha filtr"
+msgstr "Shahar bo'yicha filtr"
+
+msgid "Shaharlar (xeshteg uchun)"
+msgstr "Shaharlar (xeshteg uchun)"
+
+msgid "Shaharlar va tumanlar"
+msgstr "Shaharlar va tumanlar"
+
+msgid "Shu haftada kiritilgan narxlar"
+msgstr "Shu haftada kiritilgan narxlar"
+
+msgid "Slug"
+msgstr "Slug"
+
+msgid "So'nggi kiritilgan narxlar"
+msgstr "So'nggi kiritilgan narxlar"
+
+msgid "So'nggi narxlar asosida do'konlar reytingi (eng arzonidan qimmatiga)"
+msgstr "So'nggi narxlar asosida do'konlar reytingi (eng arzonidan qimmatiga)"
+
+msgid "Tahrirlash"
+msgstr "Tahrirlash"
+
+msgid ""
+"Tanlangan mahsulotning barcha do'konlardagi narxlarini saralab chiqaradi."
+msgstr ""
+"Tanlangan mahsulotning barcha do'konlardagi narxlarini saralab chiqaradi."
+
+msgid "Taqqoslash"
+msgstr "Taqqoslash"
+
+msgid "Taqqoslash posti yaratish"
+msgstr "Taqqoslash posti yaratish"
+
+msgid "Taqqoslash savatlari"
+msgstr "Taqqoslash savatlari"
+
+msgid "Taqqoslash uchun yetarli narx ma'lumotlari yo'q."
+msgstr "Taqqoslash uchun yetarli narx ma'lumotlari yo'q."
+
+msgid "Tarix bo'sh."
+msgstr "Tarix bo'sh."
+
+msgid "Tarkib"
+msgstr "Tarkib"
+
+msgid "Tartib"
+msgstr "Tartib"
+
+msgid "Tashrif buyuring va narxlarni solishtiring!"
+msgstr "Tashrif buyuring va narxlarni solishtiring!"
+
+msgid "Tavsif"
+msgstr "Tavsif"
+
+msgid "Telegram HTML da ruxsat etilmagan teg: <%(tag)s>."
+msgstr "Telegram HTML da ruxsat etilmagan teg: <%(tag)s>."
+
+msgid "Telegram ko'rinishi (Preview)"
+msgstr "Telegram ko'rinishi (Preview)"
+
+msgid "Telegram limiti oshib ketdi: %(count)d / %(limit)d belgi."
+msgstr "Telegram limiti oshib ketdi: %(count)d / %(limit)d belgi."
+
+msgid "Telegram postlari"
+msgstr "Telegram postlari"
+
+msgid "Telegram xabar ID"
+msgstr "Telegram xabar ID"
+
+msgid "Tez narx kiritish"
+msgstr "Tez narx kiritish"
+
+msgid "Til"
+msgstr "Til"
+
+msgid "To'liq bo'lmagan savatlar (ba'zi mahsulotlar yo'q):"
+msgstr "To'liq bo'lmagan savatlar (ba'zi mahsulotlar yo'q):"
+
+msgid "To'liq emas"
+msgstr "To'liq emas"
+
+msgid "To'liq narxlar tarixi"
+msgstr "To'liq narxlar tarixi"
+
+msgid "Ushbu mahsulot bo'yicha hali narxlar kiritilmagan."
+msgstr "Ushbu mahsulot bo'yicha hali narxlar kiritilmagan."
+
+msgid "Uzunlik (longitude)"
+msgstr "Uzunlik (longitude)"
+
+msgid "Vaqt"
+msgstr "Vaqt"
+
+msgid "Vodiy Narxlari"
+msgstr "Vodiy Narxlari"
+
+msgid "Vodiy Narxlari — Operator Paneli"
+msgstr "Vodiy Narxlari — Operator Paneli"
+
+msgid ""
+"Worker chop etish jarayonida to'xtab qoldi. Qayta rejalashtirishdan oldin "
+"kanalni tekshiring."
+msgstr ""
+"Worker chop etish jarayonida to'xtab qoldi. Qayta rejalashtirishdan oldin "
+"kanalni tekshiring."
+
+msgid "Xarita havolasi"
+msgstr "Xarita havolasi"
+
+msgid "Xaritada ko'rish"
+msgstr "Xaritada ko'rish"
+
+msgid "Xatolik"
+msgstr "Xatolik"
+
+msgid "Xatolik matni"
+msgstr "Xatolik matni"
+
+msgid "Xatolik yuz bergan postlar"
+msgstr "Xatolik yuz bergan postlar"
+
+msgid "Xatolikli postlar yo'q."
+msgstr "Xatolikli postlar yo'q."
+
+msgid "Xeshteg"
+msgstr "Xeshteg"
+
+msgid "Yangi"
+msgstr "Yangi"
+
+msgid "Yangi Telegram post"
+msgstr "Yangi Telegram post"
+
+msgid "Yangi do'kon"
+msgstr "Yangi do'kon"
+
+msgid "Yangi do'kon haqida qoralama post yaratildi."
+msgstr "Yangi do'kon haqida qoralama post yaratildi."
+
+msgid "Yangi do'kon posti"
+msgstr "Yangi do'kon posti"
+
+msgid "Yangi do'kon qo'shish"
+msgstr "Yangi do'kon qo'shish"
+
+msgid "Yangi mahsulot"
+msgstr "Yangi mahsulot"
+
+msgid "Yangi mahsulot qo'shish"
+msgstr "Yangi mahsulot qo'shish"
+
+msgid ""
+"Yangi ochilgan do'kon haqida manzil va xarita havolasi bilan post yaratadi."
+msgstr ""
+"Yangi ochilgan do'kon haqida manzil va xarita havolasi bilan post yaratadi."
+
+msgid "Yangi post"
+msgstr "Yangi post"
+
+msgid "Yangi savat"
+msgstr "Yangi savat"
+
+msgid "Yangi savat yaratish"
+msgstr "Yangi savat yaratish"
+
+msgid "Yangilangan vaqt"
+msgstr "Yangilangan vaqt"
+
+msgid "Yaratilgan vaqt"
+msgstr "Yaratilgan vaqt"
+
+msgid "Yaroqli xeshteg kiriting (masalan: #chegirma)."
+msgstr "Yaroqli xeshteg kiriting (masalan: #chegirma)."
+
+msgid "Yaroqli xeshteg kiriting (masalan: #qoqon)."
+msgstr "Yaroqli xeshteg kiriting (masalan: #qoqon)."
+
+msgid "Yetishmayotgan mahsulotlar"
+msgstr "Yetishmayotgan mahsulotlar"
+
+msgid "Yopilmagan HTML teglar: %(tags)s"
+msgstr "Yopilmagan HTML teglar: %(tags)s"
+
+msgid "Yopiq"
+msgstr "Yopiq"
+
+msgid "Yoqilgan"
+msgstr "Yoqilgan"
+
+msgid "Yuborilmoqda"
+msgstr "Yuborilmoqda"
+
+msgid "do'konlardagi narxlar"
+msgstr "do'konlardagi narxlar"
+
+msgid "dona"
+msgstr "dona"
+
+msgid "kg"
+msgstr "kg"
+
+msgid "litr"
+msgstr "litr"
+
+msgid "qadoq"
+msgstr "qadoq"
+
+msgid "so'm"
+msgstr "so'm"
+
+msgid "«%(basket)s» qayerda eng arzon?"
+msgstr "«%(basket)s» qayerda eng arzon?"

@@ -1,0 +1,5 @@
+{% load i18n %}<b>🔥 {% if scope_label %}{% blocktrans with scope=scope_label %}{{ scope }} — Chegirmalar va aksiyalar!{% endblocktrans %}{% else %}{% trans "Farg'ona vodiysidagi faol chegirmalar!" %}{% endif %}</b>
+
+{% if rows %}{% for row in rows %}• <b>{{ row.product_name }}</b> ({{ row.unit }}) — <b>{{ row.price }} {% trans "so'm" %}</b>{% if row.old_price %} (<s>{{ row.old_price }}</s>{% if row.discount %}, -{{ row.discount }}%{% endif %}){% endif %}
+  📍 {{ row.store_name }} ({{ row.city_name }}){% if row.promo_end %} · {% blocktrans with until=row.promo_end|date:"d.m" %}{{ until }} gacha{% endblocktrans %}{% endif %}
+{% endfor %}{% else %}{% trans "Hozircha faol aksiyalar topilmadi." %}{% endif %}

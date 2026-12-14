@@ -1,0 +1,10 @@
+{% load i18n %}<b>🛒 {% if city_name %}{% blocktrans with basket=basket_name city=city_name %}{{ city }}da «{{ basket }}» qayerda eng arzon?{% endblocktrans %}{% else %}{% blocktrans with basket=basket_name %}«{{ basket }}» qayerda eng arzon?{% endblocktrans %}{% endif %}</b>
+
+{% if basket_items %}<i>{% trans "Tarkib" %}:</i> {% for item in basket_items %}{{ item.name }} ({{ item.quantity }} {{ item.unit }}){% if not forloop.last %}, {% endif %}{% endfor %}
+
+{% endif %}{% if complete_rows %}<b>{% trans "Barcha mahsulotlar mavjud do'konlar:" %}</b>
+{% for row in complete_rows %}{{ row.rank }}. {% if row.rank == 1 %}🥇 {% elif row.rank == 2 %}🥈 {% elif row.rank == 3 %}🥉 {% endif %}<b>{{ row.store_name }}</b> ({{ row.city_name }}) — <b>{{ row.total_cost }} {% trans "so'm" %}</b>
+{% endfor %}{% endif %}{% if incomplete_rows %}
+<i>{% trans "To'liq bo'lmagan savatlar (ba'zi mahsulotlar yo'q):" %}</i>
+{% for row in incomplete_rows %}• {{ row.store_name }} ({{ row.available_count }}/{{ row.total_items }}): {{ row.total_cost }} {% trans "so'm" %}
+{% endfor %}{% endif %}{% if not complete_rows and not incomplete_rows %}{% trans "Taqqoslash uchun yetarli narx ma'lumotlari yo'q." %}{% endif %}

@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if is_create %}{% trans "Yangi post" %}{% else %}{% trans "Postni tahrirlash" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-900">
+            {% if is_create %}{% trans "Yangi Telegram post" %}{% else %}{% trans "Postni tahrirlash" %} #{{ post.id }}{% endif %}
+        </h1>
+        {% if post and post.status == 'published' %}
+            <p class="mt-1 text-sm text-emerald-700">{% trans "Chop etilgan" %} · TG ID: #{{ post.telegram_message_id }} ({{ post.published_at|date:"d.m.Y H:i" }})</p>
+        {% elif post and post.status == 'failed' %}
+            <p class="mt-1 text-sm text-red-600">{% trans "Xatolik" %}: {{ post.error_message }}</p>
+        {% endif %}
+    </div>
+    <a href="{% url 'publishing:post_list' %}" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{% trans "Ro'yxatga qaytish" %}</a>
+</div>
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <section class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <form method="post" enctype="multipart/form-data" class="space-y-4">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="{{ form.rubric.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.rubric.label }}</label>
+                    {{ form.rubric }}
+                    {% if form.rubric.errors %}<p class="mt-1 text-xs text-red-600">{{ form.rubric.errors|join:", " }}</p>{% endif %}
+                </div>
+                <div>
+                    <label for="{{ form.language.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.language.label }}</label>
+                    {{ form.language }}
+                </div>
+            </div>
+
+            <div>
+                <div class="mb-1 flex items-center justify-between">
+                    <label for="{{ form.text.id_for_label }}" class="block text-sm font-medium text-slate-700">{{ form.text.label }}</label>
+                    <span id="char-counter" class="text-xs font-mono font-semibold text-slate-500">0 / {{ text_limit }}</span>
+                </div>
+                {{ form.text }}
+                <p class="mt-1 text-xs text-slate-400">{% trans "Ruxsat etilgan teglar: &lt;b&gt;, &lt;i&gt;, &lt;u&gt;, &lt;s&gt;, &lt;code&gt;, &lt;a href='...'&gt;" %}</p>
+                {% if form.text.errors %}<p class="mt-1 text-xs text-red-600">{{ form.text.errors|join:", " }}</p>{% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.photo.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.photo.label }}</label>
+                {{ form.photo }}
+                {% if form.photo.errors %}<p class="mt-1 text-xs text-red-600">{{ form.photo.errors|join:", " }}</p>{% endif %}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="{{ form.cities.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.cities.label }}</label>
+                    {{ form.cities }}
+                </div>
+                <div>
+                    <label for="{{ form.extra_hashtags.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.extra_hashtags.label }}</label>
+                    {{ form.extra_hashtags }}
+                    <p class="mt-1 text-xs text-slate-400">{{ form.extra_hashtags.help_text }}</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="{{ form.products.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.products.label }}</label>
+                    {{ form.products }}
+                </div>
+                <div>
+                    <label for="{{ form.stores.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.stores.label }}</label>
+                    {{ form.stores }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+                <div>
+                    <label for="{{ form.status.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.status.label }}</label>
+                    {{ form.status }}
+                </div>
+                <div>
+                    <div class="mb-1 flex items-center justify-between">
+                        <label for="{{ form.scheduled_at.id_for_label }}" class="block text-sm font-medium text-slate-700">{{ form.scheduled_at.label }}</label>
+                        <button type="button" id="fill-now-btn" class="text-xs font-medium text-blue-600 hover:underline">{% trans "Hozirgi vaqt" %}</button>
+                    </div>
+                    {{ form.scheduled_at }}
+                    {% if form.scheduled_at.errors %}<p class="mt-1 text-xs text-red-600">{{ form.scheduled_at.errors|join:", " }}</p>{% endif %}
+                </div>
+            </div>
+
+            <div class="pt-1">
+                <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+                    {{ form.comments_enabled }} {{ form.comments_enabled.label }}
+                </label>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="submit" class="rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+                    {% trans "Saqlash" %}
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <aside class="lg:col-span-5">
+        <div class="sticky top-24 rounded-2xl border border-slate-200 bg-slate-900 p-5 shadow-md">
+            <div class="mb-3 flex items-center justify-between text-xs text-slate-300">
+                <span class="font-semibold uppercase tracking-wider">{% trans "Telegram ko'rinishi (Preview)" %}</span>
+                <span id="preview-comments-badge" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] font-medium"></span>
+            </div>
+
+            <div class="rounded-2xl bg-white overflow-hidden shadow">
+                <div id="preview-photo-wrap" class="{% if not post or not post.photo %}hidden{% endif %} bg-slate-100">
+                    <img id="preview-photo-img" src="{% if post and post.photo %}{{ post.photo.url }}{% endif %}" alt="Preview" class="max-h-64 w-full object-contain">
+                </div>
+                <div class="p-4 text-sm leading-relaxed text-slate-900">
+                    <div id="preview-body" class="tg-preview-bubble"></div>
+                    <div id="preview-hashtags" class="mt-3 font-medium text-blue-600 break-words"></div>
+                </div>
+                <div id="preview-comment-footer" class="border-t border-slate-100 bg-slate-50 px-4 py-2 text-xs font-medium text-blue-600 flex items-center justify-between">
+                    <span>💬 {% trans "Izoh qoldirish" %}</span>
+                    <span>›</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function() {
+    const rubricMap = {{ rubric_hashtags_json|safe }};
+    const cityMap = {{ city_hashtags_json|safe }};
+    const TEXT_LIMIT = {{ text_limit }};
+    const CAPTION_LIMIT = {{ caption_limit }};
+
+    const rubricEl = document.getElementById("{{ form.rubric.id_for_label }}");
+    const textEl = document.getElementById("{{ form.text.id_for_label }}");
+    const citiesEl = document.getElementById("{{ form.cities.id_for_label }}");
+    const extraEl = document.getElementById("{{ form.extra_hashtags.id_for_label }}");
+    const photoEl = document.getElementById("{{ form.photo.id_for_label }}");
+    const clearPhotoEl = document.getElementById("photo-clear_id");
+    const commentsEl = document.getElementById("{{ form.comments_enabled.id_for_label }}");
+    const statusEl = document.getElementById("{{ form.status.id_for_label }}");
+    const scheduledEl = document.getElementById("{{ form.scheduled_at.id_for_label }}");
+    const fillNowBtn = document.getElementById("fill-now-btn");
+
+    const previewBody = document.getElementById("preview-body");
+    const previewTags = document.getElementById("preview-hashtags");
+    const counterEl = document.getElementById("char-counter");
+    const photoWrap = document.getElementById("preview-photo-wrap");
+    const photoImg = document.getElementById("preview-photo-img");
+    const commentFooter = document.getElementById("preview-comment-footer");
+    const commentsBadge = document.getElementById("preview-comments-badge");
+
+    const hasExistingPhoto = {% if post and post.photo %}true{% else %}false{% endif %};
+
+    function computeHashtags() {
+        const ordered = [];
+        const seen = new Set();
+        function addTag(raw) {
+            const clean = raw.trim().replace(/^#+/, "").replace(/\s+/g, "_").toLowerCase();
+            if (!clean) return;
+            const tag = "#" + clean;
+            if (!seen.has(tag)) {
+                seen.add(tag);
+                ordered.push(tag);
+            }
+        }
+        if (rubricEl && rubricMap[rubricEl.value]) addTag(rubricMap[rubricEl.value]);
+        if (citiesEl) {
+            Array.from(citiesEl.selectedOptions).forEach(opt => {
+                if (cityMap[opt.value]) addTag(cityMap[opt.value]);
+            });
+        }
+        if (extraEl && extraEl.value) {
+            extraEl.value.split(/[\s,;]+/).forEach(addTag);
+        }
+        return ordered;
+    }
+
+    function sanitizeTelegramHtml(raw) {
+        const allowed = new Set(["B", "STRONG", "I", "EM", "U", "INS", "S", "STRIKE", "DEL", "CODE", "PRE", "A", "BLOCKQUOTE"]);
+        const doc = new DOMParser().parseFromString("<div>" + raw + "</div>", "text/html");
+        function walk(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+                return node.textContent
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+            }
+            if (node.nodeType !== Node.ELEMENT_NODE) return "";
+            const tag = node.tagName.toUpperCase();
+            let inner = "";
+            node.childNodes.forEach(ch => { inner += walk(ch); });
+            if (allowed.has(tag)) {
+                if (tag === "A") {
+                    const href = node.getAttribute("href") || "";
+                    if (/^https?:\/\//i.test(href)) {
+                        return `<a href="${href.replace(/"/g, "&quot;")}" class="text-blue-600 underline" target="_blank" rel="noopener">${inner}</a>`;
+                    }
+                    return inner;
+                }
+                return `<${tag.toLowerCase()}>${inner}</${tag.toLowerCase()}>`;
+            }
+            return inner;
+        }
+        let result = "";
+        doc.body.firstChild.childNodes.forEach(ch => { result += walk(ch); });
+        return result;
+    }
+
+    function hasActivePhoto() {
+        if (photoEl && photoEl.files && photoEl.files.length > 0) return true;
+        if (clearPhotoEl && clearPhotoEl.checked) return false;
+        return hasExistingPhoto;
+    }
+
+    function updatePreview() {
+        const rawText = (textEl ? textEl.value : "").trim();
+        const tags = computeHashtags();
+        const tagsStr = tags.join(" ");
+
+        previewBody.innerHTML = sanitizeTelegramHtml(rawText);
+        previewTags.textContent = tagsStr;
+
+        const visibleBody = previewBody.textContent || "";
+        const combinedLen = visibleBody && tagsStr
+            ? visibleBody.length + 2 + tagsStr.length
+            : (visibleBody || tagsStr).length;
+        const limit = hasActivePhoto() ? CAPTION_LIMIT : TEXT_LIMIT;
+
+        counterEl.textContent = combinedLen + " / " + limit;
+        counterEl.className = "text-xs font-mono font-semibold " + (combinedLen > limit ? "text-red-600" : "text-slate-500");
+
+        if (commentsEl) {
+            const on = commentsEl.checked;
+            commentFooter.classList.toggle("hidden", !on);
+            commentsBadge.textContent = on ? "{% trans 'Izohlar: YOQILGAN' %}" : "{% trans 'Izohlar: OCHIRILGAN' %}";
+        }
+    }
+
+    if (photoEl) {
+        photoEl.addEventListener("change", function() {
+            if (photoEl.files && photoEl.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photoImg.src = e.target.result;
+                    photoWrap.classList.remove("hidden");
+                };
+                reader.readAsDataURL(photoEl.files[0]);
+            }
+            updatePreview();
+        });
+    }
+    if (clearPhotoEl) {
+        clearPhotoEl.addEventListener("change", function() {
+            if (clearPhotoEl.checked) photoWrap.classList.add("hidden");
+            else if (hasExistingPhoto) photoWrap.classList.remove("hidden");
+            updatePreview();
+        });
+    }
+
+    function formatTashkentNow() {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Tashkent",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+        }).formatToParts(new Date());
+        const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+        const hour = map.hour === "24" ? "00" : map.hour;
+        return `${map.year}-${map.month}-${map.day}T${hour}:${map.minute}`;
+    }
+
+    if (statusEl && scheduledEl) {
+        statusEl.addEventListener("change", function() {
+            if (statusEl.value === "scheduled" && !scheduledEl.value) {
+                scheduledEl.value = formatTashkentNow();
+            }
+        });
+    }
+    if (fillNowBtn && scheduledEl) {
+        fillNowBtn.addEventListener("click", function() {
+            scheduledEl.value = formatTashkentNow();
+            scheduledEl.focus();
+        });
+    }
+
+    [rubricEl, textEl, citiesEl, extraEl, commentsEl].forEach(el => {
+        if (el) {
+            el.addEventListener("input", updatePreview);
+            el.addEventListener("change", updatePreview);
+        }
+    });
+
+    updatePreview();
+})();
+</script>
+{% endblock %}

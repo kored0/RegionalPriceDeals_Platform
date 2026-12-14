@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Postlar" %} — {% trans "Vodiy Narxlari" %}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <h1 class="text-2xl font-bold text-slate-900">{% trans "Telegram postlari" %}</h1>
+    <div class="flex flex-wrap gap-2">
+        <a href="{% url 'publishing:post_generators' %}" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">{% trans "Generatorlar" %}</a>
+        <a href="{% url 'publishing:post_create' %}" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">+ {% trans "Yangi post" %}</a>
+    </div>
+</div>
+
+<div class="mb-6 flex flex-wrap gap-2">
+    <a href="{% url 'publishing:post_list' %}" class="rounded-full px-3.5 py-1.5 text-xs font-semibold {% if not selected_status %}bg-slate-900 text-white{% else %}bg-white border border-slate-300 text-slate-700 hover:bg-slate-50{% endif %}">{% trans "Barchasi" %}</a>
+    {% for value, label in status_choices %}
+    <a href="?status={{ value }}" class="rounded-full px-3.5 py-1.5 text-xs font-semibold {% if selected_status == value %}bg-blue-600 text-white{% else %}bg-white border border-slate-300 text-slate-700 hover:bg-slate-50{% endif %}">{{ label }}</a>
+    {% endfor %}
+</div>
+
+<div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+        <thead class="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-500">
+            <tr>
+                <th class="px-4 py-3">{% trans "Rubrika / Til" %}</th>
+                <th class="px-4 py-3">{% trans "Matn" %}</th>
+                <th class="px-4 py-3">{% trans "Reja (Toshkent)" %}</th>
+                <th class="px-4 py-3">{% trans "Izohlar" %}</th>
+                <th class="px-4 py-3">{% trans "Holat" %}</th>
+                <th class="px-4 py-3 text-right">{% trans "Amal" %}</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            {% for post in posts %}
+            <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3">
+                    <span class="inline-block rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">{{ post.rubric.hashtag }}</span>
+                    <div class="mt-1 text-xs text-slate-400 uppercase">{{ post.language }}</div>
+                </td>
+                <td class="px-4 py-3 max-w-md">
+                    <div class="text-slate-800 line-clamp-2">{{ post.text|striptags|truncatechars:120 }}</div>
+                    {% if post.photo %}<span class="mt-1 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">{% trans "Rasm bor" %}</span>{% endif %}
+                    {% if post.error_message %}<div class="mt-1 text-xs text-red-600">{{ post.error_message|truncatechars:100 }}</div>{% endif %}
+                </td>
+                <td class="px-4 py-3 text-xs text-slate-600">
+                    {% if post.scheduled_at %}{{ post.scheduled_at|date:"d.m.Y H:i" }}{% else %}—{% endif %}
+                    {% if post.telegram_message_id %}
+                        <div class="text-[11px] text-emerald-700">TG #{{ post.telegram_message_id }}</div>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3 text-xs">
+                    {% if post.comments_enabled %}
+                        <span class="rounded bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">{% trans "Yoqilgan" %}</span>
+                    {% else %}
+                        <span class="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-600">{% trans "O'chirilgan" %}</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3">
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold
+                        {% if post.status == 'published' %}bg-emerald-100 text-emerald-800
+                        {% elif post.status == 'scheduled' %}bg-blue-100 text-blue-800
+                        {% elif post.status == 'failed' %}bg-red-100 text-red-800
+                        {% elif post.status == 'publishing' %}bg-amber-100 text-amber-800
+                        {% else %}bg-slate-100 text-slate-700{% endif %}">
+                        {{ post.get_status_display }}
+                    </span>
+                </td>
+                <td class="px-4 py-3 text-right">
+                    <a href="{% url 'publishing:post_edit' post.pk %}" class="text-xs font-semibold text-blue-600 hover:underline">{% trans "Tahrirlash" %}</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="px-4 py-8 text-center text-slate-500">{% trans "Postlar topilmadi." %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

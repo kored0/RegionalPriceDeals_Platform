@@ -1,0 +1,8 @@
+{% load i18n %}<b>🆕 {% blocktrans with city=city_name %}{{ city }}da yangi do'kon ochildi!{% endblocktrans %}</b>
+
+🏪 <b>{{ store_name }}</b>
+📍 {% trans "Manzil" %}: {{ address }} ({{ city_name }}){% if opening_date %}
+📅 {% trans "Ochilish sanasi" %}: {{ opening_date|date:"d.m.Y" }}{% endif %}{% if maps_link %}
+🗺 <a href="{{ maps_link }}">{% trans "Xaritada ko'rish" %}</a>{% endif %}
+
+{% trans "Tashrif buyuring va narxlarni solishtiring!" %}
