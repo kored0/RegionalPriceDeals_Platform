@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load i18n catalog_extras %}
+
+{% block title %}{{ basket.get_name }} — {% trans "Taqqoslash" %}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-900">{{ basket.get_name }}</h1>
+        <p class="text-sm text-slate-500">{% trans "So'nggi narxlar asosida do'konlar reytingi (eng arzonidan qimmatiga)" %}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+        <a href="{% url 'catalog:basket_edit' basket.pk %}" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{% trans "Savatni tahrirlash" %}</a>
+        <form action="{% url 'publishing:generate_basket' %}" method="post" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="basket" value="{{ basket.pk }}">
+            <input type="hidden" name="language" value="{{ LANGUAGE_CODE|default:'uz' }}">
+            {% if selected_city %}<input type="hidden" name="city" value="{{ selected_city.pk }}">{% endif %}
+            <button type="submit" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+                {% trans "Taqqoslash posti yaratish" %}
+            </button>
+        </form>
+    </div>
+</div>
+
+<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div class="w-64">
+        <label class="mb-1 block text-xs font-medium text-slate-600">{% trans "Shahar" %}</label>
+        <select name="city" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            <option value="">{% trans "Barcha shaharlar" %}</option>
+            {% for city in cities %}
+                <option value="{{ city.pk }}" {% if selected_city and selected_city.pk == city.pk %}selected{% endif %}>{{ city.get_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">{% trans "Taqqoslash" %}</button>
+</form>
+
+<div class="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+        <thead class="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-500">
+            <tr>
+                <th class="px-4 py-3">{% trans "O'rin" %}</th>
+                <th class="px-4 py-3">{% trans "Do'kon" %}</th>
+                <th class="px-4 py-3">{% trans "Mavjudlik" %}</th>
+                <th class="px-4 py-3 text-right">{% trans "Jami summa" %}</th>
+                <th class="px-4 py-3">{% trans "Yetishmayotgan mahsulotlar" %}</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            {% for row in comparisons %}
+            <tr class="{% if row.rank == 1 %}bg-emerald-50/70{% elif not row.is_complete %}bg-amber-50/40{% endif %}">
+                <td class="px-4 py-3 font-bold text-slate-900">
+                    {% if row.rank %}
+                        #{{ row.rank }}
+                    {% else %}
+                        <span class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">{% trans "To'liq emas" %}</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3 font-medium text-slate-900">
+                    {{ row.store.name }}
+                    <span class="text-xs text-slate-500">({{ row.store.city.get_name }})</span>
+                </td>
+                <td class="px-4 py-3 text-slate-700">{{ row.available_count }} / {{ row.total_items }}</td>
+                <td class="px-4 py-3 text-right font-bold text-slate-900">
+                    {% if row.total_cost is not None %}
+                        {{ row.total_cost|som }} {% trans "so'm" %}
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3 text-xs">
+                    {% if row.missing_items %}
+                        <span class="text-red-700 font-medium">
+                            {% for missing in row.missing_items %}{{ missing.product.get_name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                        </span>
+                    {% else %}
+                        <span class="text-emerald-700 font-medium">{% trans "Barcha mahsulotlar bor" %}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="px-4 py-8 text-center text-slate-500">{% trans "Faol do'konlar topilmadi." %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if comparisons %}
+<section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="mb-4 text-lg font-semibold text-slate-900">{% trans "Mahsulotlar bo'yicha tafsilotlar" %}</h2>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {% for row in comparisons %}
+        <div class="rounded-xl border border-slate-200 p-4">
+            <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-semibold text-slate-900">{{ row.store.name }}</h3>
+                {% if row.total_cost is not None %}
+                    <span class="font-bold text-blue-700">{{ row.total_cost|som }} {% trans "so'm" %}</span>
+                {% endif %}
+            </div>
+            <ul class="space-y-1 text-xs">
+                {% for item_res in row.item_rows %}
+                <li class="flex justify-between border-b border-slate-100 py-1">
+                    <span>{{ item_res.item.product.get_name }} ({{ item_res.item.quantity.normalize }} {{ item_res.item.product.get_unit_display }})</span>
+                    {% if item_res.is_missing %}
+                        <span class="rounded bg-red-100 px-1.5 py-0.5 font-semibold text-red-700">{% trans "Mavjud emas" %}</span>
+                    {% else %}
+                        <span class="font-medium text-slate-800">{{ item_res.line_total|som }} {% trans "so'm" %}</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

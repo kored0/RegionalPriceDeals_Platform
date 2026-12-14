@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if is_create %}{% trans "Yangi mahsulot" %}{% else %}{% trans "Mahsulotni tahrirlash" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h1 class="mb-6 text-xl font-bold text-slate-900">
+        {% if is_create %}{% trans "Yangi mahsulot qo'shish" %}{% else %}{% trans "Mahsulotni tahrirlash" %}: {{ product.get_name }}{% endif %}
+    </h1>
+    <form method="post" enctype="multipart/form-data" class="space-y-4">
+        {% csrf_token %}
+        {% for field in form %}
+        <div>
+            <label for="{{ field.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <p class="mt-1 text-xs text-red-600">{{ field.errors|join:", " }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <div class="flex items-center justify-end gap-3 pt-4">
+            <a href="{% url 'catalog:product_list' %}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{% trans "Bekor qilish" %}</a>
+            <button type="submit" class="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700">{% trans "Saqlash" %}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Mahsulotlar" %} — {% trans "Vodiy Narxlari" %}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <h1 class="text-2xl font-bold text-slate-900">{% trans "Mahsulotlar" %}</h1>
+    <a href="{% url 'catalog:product_create' %}" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">+ {% trans "Yangi mahsulot" %}</a>
+</div>
+
+<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div class="flex-1 min-w-[200px]">
+        <label class="mb-1 block text-xs font-medium text-slate-600">{% trans "Qidirish" %}</label>
+        <input type="text" name="q" value="{{ q }}" placeholder="{% trans 'Nomi yoki brend...' %}" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div class="w-56">
+        <label class="mb-1 block text-xs font-medium text-slate-600">{% trans "Kategoriya" %}</label>
+        <select name="category" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            <option value="">{% trans "Barchasi" %}</option>
+            {% for cat in categories %}
+                <option value="{{ cat.pk }}" {% if selected_category == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.get_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">{% trans "Filtrlash" %}</button>
+</form>
+
+<div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+        <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <tr>
+                <th class="px-4 py-3">ID</th>
+                <th class="px-4 py-3">{% trans "Mahsulot" %}</th>
+                <th class="px-4 py-3">{% trans "Kategoriya" %}</th>
+                <th class="px-4 py-3">{% trans "Birlik" %}</th>
+                <th class="px-4 py-3">{% trans "Brend" %}</th>
+                <th class="px-4 py-3 text-right">{% trans "Amallar" %}</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            {% for product in products %}
+            <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3 font-mono text-xs text-slate-500">#{{ product.id }}</td>
+                <td class="px-4 py-3 font-medium text-slate-900">
+                    <a href="{% url 'catalog:product_detail' product.pk %}" class="text-blue-600 hover:underline">{{ product.name_uz }}</a>
+                    {% if product.name_ru %}<div class="text-xs text-slate-400">{{ product.name_ru }}</div>{% endif %}
+                </td>
+                <td class="px-4 py-3 text-slate-600">{{ product.category.get_name }}</td>
+                <td class="px-4 py-3 text-slate-600">{{ product.get_unit_display }}</td>
+                <td class="px-4 py-3 text-slate-600">{{ product.brand|default:"—" }}</td>
+                <td class="px-4 py-3 text-right space-x-2">
+                    <a href="{% url 'catalog:price_entry' %}?product={{ product.pk }}" class="text-xs font-medium text-emerald-600 hover:underline">+ {% trans "Narx" %}</a>
+                    <a href="{% url 'catalog:product_edit' product.pk %}" class="text-xs font-medium text-slate-600 hover:underline">{% trans "Tahrirlash" %}</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="px-4 py-8 text-center text-slate-500">{% trans "Mahsulotlar topilmadi." %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

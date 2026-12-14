@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load i18n catalog_extras %}
+
+{% block title %}{% trans "Tez narx kiritish" %} — {% trans "Vodiy Narxlari" %}{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
+    <section class="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h1 class="mb-1 text-xl font-bold text-slate-900">{% trans "Tez narx kiritish" %}</h1>
+        <p class="mb-5 text-xs text-slate-500">{% trans "Har bir saqlash yangi narx yozuvi qo'shadi (tarix o'chirilmaydi)." %}</p>
+
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label for="{{ form.store.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.store.label }}</label>
+                {{ form.store }}
+                {% if form.store.errors %}<p class="mt-1 text-xs text-red-600">{{ form.store.errors|join:", " }}</p>{% endif %}
+            </div>
+            <div>
+                <label for="{{ form.product.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.product.label }}</label>
+                {{ form.product }}
+                {% if form.product.errors %}<p class="mt-1 text-xs text-red-600">{{ form.product.errors|join:", " }}</p>{% endif %}
+            </div>
+            <div>
+                <label for="{{ form.price.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ form.price.label }}</label>
+                {{ form.price }}
+                {% if form.price.errors %}<p class="mt-1 text-xs text-red-600">{{ form.price.errors|join:", " }}</p>{% endif %}
+            </div>
+
+            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
+                <label class="inline-flex items-center gap-2 text-sm font-semibold text-amber-900 cursor-pointer">
+                    {{ form.is_promo }} {{ form.is_promo.label }}
+                </label>
+                <div id="promo-fields" class="space-y-3 {% if not form.is_promo.value %}hidden{% endif %}">
+                    <div>
+                        <label for="{{ form.old_price.id_for_label }}" class="mb-1 block text-xs font-medium text-slate-700">{{ form.old_price.label }}</label>
+                        {{ form.old_price }}
+                        {% if form.old_price.errors %}<p class="mt-1 text-xs text-red-600">{{ form.old_price.errors|join:", " }}</p>{% endif %}
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="{{ form.promo_start.id_for_label }}" class="mb-1 block text-xs font-medium text-slate-700">{{ form.promo_start.label }}</label>
+                            {{ form.promo_start }}
+                        </div>
+                        <div>
+                            <label for="{{ form.promo_end.id_for_label }}" class="mb-1 block text-xs font-medium text-slate-700">{{ form.promo_end.label }}</label>
+                            {{ form.promo_end }}
+                            {% if form.promo_end.errors %}<p class="mt-1 text-xs text-red-600">{{ form.promo_end.errors|join:", " }}</p>{% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 pt-2">
+                <button type="submit" name="save_and_add" value="1" class="flex-1 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+                    {% trans "Saqlash va shu do'konga yana qo'shish" %}
+                </button>
+                <button type="submit" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    {% trans "Saqlash" %}
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-lg font-semibold text-slate-900">{% trans "So'nggi kiritilgan narxlar" %}</h2>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                <thead class="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-500">
+                    <tr>
+                        <th class="px-3 py-2">{% trans "Mahsulot" %}</th>
+                        <th class="px-3 py-2">{% trans "Do'kon" %}</th>
+                        <th class="px-3 py-2 text-right">{% trans "Narx" %}</th>
+                        <th class="px-3 py-2 text-right">{% trans "Vaqt" %}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for entry in recent_prices %}
+                    <tr>
+                        <td class="px-3 py-2 font-medium text-slate-900">
+                            <a href="{% url 'catalog:product_detail' entry.product_id %}" class="text-blue-600 hover:underline">{{ entry.product.get_name }}</a>
+                        </td>
+                        <td class="px-3 py-2 text-slate-600">{{ entry.store.name }}</td>
+                        <td class="px-3 py-2 text-right font-semibold text-slate-900">
+                            {{ entry.price|som }} {% trans "so'm" %}
+                            {% if entry.is_promo %}<span class="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">%</span>{% endif %}
+                        </td>
+                        <td class="px-3 py-2 text-right text-xs text-slate-500">{{ entry.recorded_at|date:"d.m H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-3 py-6 text-center text-slate-500">{% trans "Narxlar hali yo'q." %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function() {
+    const checkbox = document.getElementById("{{ form.is_promo.id_for_label }}");
+    const box = document.getElementById("promo-fields");
+    if (!checkbox || !box) return;
+    function sync() {
+        box.classList.toggle("hidden", !checkbox.checked);
+    }
+    checkbox.addEventListener("change", sync);
+    sync();
+})();
+</script>
+{% endblock %}

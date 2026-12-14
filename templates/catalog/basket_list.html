@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Savatlar" %} — {% trans "Vodiy Narxlari" %}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <h1 class="text-2xl font-bold text-slate-900">{% trans "Taqqoslash savatlari" %}</h1>
+    <a href="{% url 'catalog:basket_create' %}" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">+ {% trans "Yangi savat" %}</a>
+</div>
+
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    {% for basket in baskets %}
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+        <div>
+            <h2 class="text-lg font-bold text-slate-900">{{ basket.get_name }}</h2>
+            {% if basket.description %}<p class="mt-1 text-sm text-slate-500">{{ basket.description }}</p>{% endif %}
+            <ul class="mt-4 space-y-1 text-sm text-slate-700">
+                {% for item in basket.items.all %}
+                    <li>• {{ item.product.get_name }} — <span class="font-medium">{{ item.quantity.normalize }} {{ item.product.get_unit_display }}</span></li>
+                {% empty %}
+                    <li class="text-slate-400">{% trans "Mahsulotlar qo'shilmagan" %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="mt-6 flex items-center gap-3 pt-4 border-t border-slate-100">
+            <a href="{% url 'catalog:basket_compare' basket.pk %}" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">{% trans "Do'konlarni taqqoslash" %}</a>
+            <a href="{% url 'catalog:basket_edit' basket.pk %}" class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{% trans "Tahrirlash" %}</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-2 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">
+        {% trans "Hozircha savatlar mavjud emas." %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

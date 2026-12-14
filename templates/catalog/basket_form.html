@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if is_create %}{% trans "Yangi savat" %}{% else %}{% trans "Savatni tahrirlash" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h1 class="mb-6 text-xl font-bold text-slate-900">
+        {% if is_create %}{% trans "Yangi savat yaratish" %}{% else %}{% trans "Savatni tahrirlash" %}: {{ basket.get_name }}{% endif %}
+    </h1>
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        <div class="space-y-4">
+            {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<p class="mt-1 text-xs text-red-600">{{ field.errors|join:", " }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="border-t border-slate-200 pt-5">
+            <h2 class="mb-3 text-base font-semibold text-slate-900">{% trans "Savatdagi mahsulotlar" %}</h2>
+            {{ formset.management_form }}
+            <div class="space-y-3">
+                {% for item_form in formset %}
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    {{ item_form.id }}
+                    <div class="sm:col-span-7">
+                        <label class="mb-1 block text-xs font-medium text-slate-600">{{ item_form.product.label }}</label>
+                        {{ item_form.product }}
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="mb-1 block text-xs font-medium text-slate-600">{{ item_form.quantity.label }}</label>
+                        {{ item_form.quantity }}
+                    </div>
+                    <div class="sm:col-span-2 pt-4">
+                        {% if item_form.DELETE %}
+                        <label class="inline-flex items-center gap-1.5 text-xs text-red-600">
+                            {{ item_form.DELETE }} {% trans "O'chirish" %}
+                        </label>
+                        {% endif %}
+                    </div>
+                    {% if item_form.errors %}
+                        <div class="sm:col-span-12 text-xs text-red-600">{{ item_form.errors }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4">
+            <a href="{% url 'catalog:basket_list' %}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{% trans "Bekor qilish" %}</a>
+            <button type="submit" class="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700">{% trans "Saqlash" %}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

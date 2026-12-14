@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Boshqaruv paneli" %} — {% trans "Vodiy Narxlari" %}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-900">{% trans "Operator boshqaruv paneli" %}</h1>
+        <p class="text-sm text-slate-500">{% trans "Farg'ona vodiysi narxlar va Telegram kanal boshqaruvi" %}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+        <a href="{% url 'catalog:price_entry' %}" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">+ {% trans "Tez narx kiritish" %}</a>
+        <a href="{% url 'publishing:post_generators' %}" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">{% trans "Post yaratish (Generator)" %}</a>
+    </div>
+</div>
+
+<div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">{% trans "Mahsulotlar" %}</p>
+        <p class="mt-2 text-3xl font-bold text-slate-900">{{ products_count }}</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">{% trans "Faol do'konlar" %}</p>
+        <p class="mt-2 text-3xl font-bold text-slate-900">{{ stores_count }}</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">{% trans "Shu haftada kiritilgan narxlar" %}</p>
+        <p class="mt-2 text-3xl font-bold text-blue-600">{{ prices_this_week_count }}</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">{% trans "Savatlar" %}</p>
+        <p class="mt-2 text-3xl font-bold text-slate-900">{{ baskets_count }}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-slate-900">{% trans "Rejalashtirilgan postlar" %}</h2>
+            <a href="{% url 'publishing:post_list' %}?status=scheduled" class="text-sm font-medium text-blue-600 hover:underline">{% trans "Barchasi" %}</a>
+        </div>
+        {% if upcoming_posts %}
+            <ul class="divide-y divide-slate-100">
+                {% for post in upcoming_posts %}
+                <li class="py-3 flex items-start justify-between gap-3">
+                    <div>
+                        <span class="inline-block rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">{{ post.rubric.hashtag }}</span>
+                        <p class="mt-1 text-sm text-slate-800 line-clamp-2">{{ post.text|striptags|truncatechars:100 }}</p>
+                        <p class="mt-1 text-xs text-slate-500">{{ post.scheduled_at|date:"d.m.Y H:i" }} (Toshkent)</p>
+                    </div>
+                    <a href="{% url 'publishing:post_edit' post.pk %}" class="shrink-0 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">{% trans "Tahrirlash" %}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-sm text-slate-500">{% trans "Hozircha rejalashtirilgan postlar yo'q." %}</p>
+        {% endif %}
+    </section>
+
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-slate-900">{% trans "Xatolik yuz bergan postlar" %}</h2>
+            <a href="{% url 'publishing:post_list' %}?status=failed" class="text-sm font-medium text-blue-600 hover:underline">{% trans "Barchasi" %}</a>
+        </div>
+        {% if failed_posts %}
+            <ul class="divide-y divide-slate-100">
+                {% for post in failed_posts %}
+                <li class="py-3 flex items-start justify-between gap-3">
+                    <div>
+                        <span class="inline-block rounded-md bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700">{{ post.rubric.hashtag }}</span>
+                        <p class="mt-1 text-sm text-slate-800">{{ post.text|striptags|truncatechars:90 }}</p>
+                        <p class="mt-1 text-xs text-red-600">{{ post.error_message|truncatechars:120 }}</p>
+                    </div>
+                    <a href="{% url 'publishing:post_edit' post.pk %}" class="shrink-0 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-100">{% trans "Qayta rejalashtirish" %}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-sm text-slate-500">{% trans "Xatolikli postlar yo'q." %}</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
